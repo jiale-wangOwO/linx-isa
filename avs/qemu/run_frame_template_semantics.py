@@ -332,9 +332,9 @@ def _semantic_observations() -> dict[str, dict[str, Any]]:
             "raw_word": "0x04a53041",
             "initial_state": {"sp": 0x820000, "r10": 0x1111000011110000, "slot0": 0x2222000022220000},
             "ordered_events": [
-                {"step_index": 0, "event": "VLOAD", "address": 0x81FFF8, "physical_read_count": 1, "value": 0x2222000022220000},
-                {"step_index": 1, "event": "VTGT", "source": "retained_slot0", "value": 0x2222000022220000},
-                {"step_index": 2, "event": "SP_ADD", "old_sp": 0x820000, "new_sp": 0x820010},
+                {"step_index": 0, "event": "SP_ADD", "old_sp": 0x820000, "new_sp": 0x820010},
+                {"step_index": 1, "event": "VLOAD", "address": 0x820008, "physical_read_count": 1, "value": 0x2222000022220000},
+                {"step_index": 2, "event": "VALIDATE_TARGET", "source": "slot0", "value": 0x2222000022220000},
                 {"step_index": 3, "event": "RESTORE_R10", "value": 0x2222000022220000, "additional_physical_reads": 0},
                 {"step_index": 4, "event": "TARGET_PUBLISH", "target": 0x2222000022220000},
             ],
@@ -375,8 +375,8 @@ def _semantic_observations() -> dict[str, dict[str, Any]]:
                 for form, event, step, prior in [
                     ("FENTRY", "STORE_i", 2, [{"event": "SP_SUB", "sp": 0x83FFF0}]),
                     ("FEXIT", "LOAD_i", 2, [{"event": "SP_ADD", "sp": 0x840010}]),
-                    ("FRET.RA", "LOAD_i", 4, [{"event": "TARGET_PUBLISH", "target": 0x9000}, {"event": "SP_ADD", "sp": 0x840010}]),
-                    ("FRET.STK", "RESTORE_R10", 4, [{"event": "SP_ADD", "sp": 0x840010}]),
+                    ("FRET.RA", "LOAD_i", 4, [{"event": "SP_ADD", "sp": 0x840010}]),
+                    ("FRET.STK", "VLOAD", 1, [{"event": "SP_ADD", "sp": 0x840010}]),
                 ]
             ],
         },
